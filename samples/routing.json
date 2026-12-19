@@ -1,0 +1,29 @@
+{
+  "rule": {
+    "display_name": "bucket-writes-to-oncall",
+    "compartment_id": "ocid1.compartment.oc1..prod",
+    "is_enabled": true,
+    "condition": {
+      "eventType": ["com.oraclecloud.objectstorage.createbucket", "com.oraclecloud.objectstorage.updatebucket"],
+      "compartmentId": "ocid1.compartment.oc1..prod"
+    },
+    "actions": [
+      {
+        "action_type": "ONS",
+        "is_enabled": true,
+        "topic_id": "ocid1.onstopic.oc1..oncall",
+        "description": "page the platform on-call channel"
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "ocid1.onstopic.oc1..oncall",
+      "name": "platform-oncall",
+      "subscriptions": [
+        { "protocol": "HTTPS", "endpoint": "https://hooks.example.com/oci-events" },
+        { "protocol": "EMAIL", "endpoint": "oncall@example.com" }
+      ]
+    }
+  ]
+}
