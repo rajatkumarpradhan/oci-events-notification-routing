@@ -1,0 +1,23 @@
+{
+  "rule": {
+    "display_name": "everything-everywhere",
+    "compartment_id": "ocid1.compartment.oc1..prod",
+    "is_enabled": false,
+    "condition": { "eventType": ["*"] },
+    "actions": [
+      { "action_type": "ONS", "is_enabled": false, "topic_id": "ocid1.onstopic.oc1..ghost" },
+      { "action_type": "ONS", "is_enabled": true, "topic_id": "ocid1.onstopic.oc1..ghost" },
+      { "action_type": "EMAIL", "is_enabled": true }
+    ]
+  },
+  "topics": [
+    {
+      "id": "ocid1.onstopic.oc1..ghost",
+      "name": "ghost-topic",
+      "subscriptions": [
+        { "protocol": "HTTPS", "endpoint": "hooks.example.com/oci-events" },
+        { "protocol": "SMS", "endpoint": "+10000000000" }
+      ]
+    }
+  ]
+}
