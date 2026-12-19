@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars and fill in values from your own tenancy.
+tenancy_ocid   = "ocid1.tenancy.oc1..example"
+region         = "ap-mumbai-1"
+compartment_id = "ocid1.compartment.oc1..example"
+
+topic_name        = "platform-oncall"
+rule_display_name = "bucket-writes-to-oncall"
+event_types       = ["com.oraclecloud.objectstorage.createbucket"]
+
+subscriptions = [
+  { protocol = "EMAIL", endpoint = "oncall@example.com" },
+  { protocol = "HTTPS", endpoint = "https://hooks.example.com/oci-events" },
+]
